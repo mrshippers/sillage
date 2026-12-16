@@ -4,6 +4,50 @@ Newest first. All dates from git commit metadata.
 
 ---
 
+## 2026-11-13
+
+### Tabac 28, and the critic's fixes
+
+Merged with the 9 to 12 Nov work below in #6, and #7 on its own.
+
+- Le Labo Tabac 26 is renamed Tabac 28: Le Labo makes no Tabac 26. Name only; the notes and profile are unchanged and the shelf is keyed by number, so scores and diary carry over (#7).
+- Opened screens lose the tab bar, and the back control is a round glass button in the top bar. Notes could be dragged wider than the screen, which slid the fixed tab bar off the bottom; it no longer can.
+- The score is one full-width gauge you tap or drag, with Clear, in place of eleven small keys ("Your score · slide to score").
+- The opened bottle leads with the real bottle in 3D (drag to turn), named beneath; the strip stays as the fallback when WebGL cannot start.
+- Chips are words, the chosen one in a glass lens with a gold hairline. The tab bar has its own set of five stroke icons. Every note shows its count, 1 included.
+- Labels no longer refract into doubled text at the bottle's edges. The welcome always opens on a bottle with a real design.
+
+---
+
+## 2026-11-12
+
+### The cabinet, the welcome advert, real bottles, accounts and an iOS shell
+
+- **Shelf** is a three.js cabinet: a walnut turntable stocked with your bottles as glass flacons in each juice's colour. Spin it, flick it, tap the front bottle to open it. It draws only while moving and loads as its own chunk. Family chips restock it.
+- **The welcome** is a perfume advert: tonight's bottle in 3D rising out of black under travelling studio light, a slow spritz, the wordmark settling letter by letter. A tap skips it.
+- **Real bottles:** 14 bottle designs drawn from brand product photos (shape, cap, glass, juice, label layout, no logos), shared by the cabinet and the welcome.
+- **Type:** Bodoni Moda for names and headlines, Jost for the interface, bundled for offline use. Fraunces and Archivo are removed.
+- **Liquid glass on every control**, a floating tab bar whose chosen tab is a lens of light, one gold-filled action per view. Strip house and family text raised from 3.70:1 to 4.61:1.
+- **Notes** float in a physics field: the 20 most carried notes, sized by how many bottles carry them; pick one up and throw it, tap to open. The full list stays underneath.
+- **The holographic card** on an opened bottle: top, heart and base notes beside a volatility column, only where the catalogue places that note for that bottle. It leans to a finger.
+- **Accounts**, dormant until a Supabase project is configured: email one-time-code sign-in, sync of shelf, scores, diary and added bottles, and in-app account deletion, with owner-only row security proven on real Postgres. App Store mode starts a new person on an empty shelf; the personal web app is unchanged.
+- **iOS:** a Capacitor 8 shell (`npm run build:ios`, provisional bundle id).
+- A canvas smoke field behind every page replaces the CSS clouds, and pauses when hidden.
+
+---
+
+## 2026-11-09
+
+### Motion: springs, swipes and the strip being dipped
+
+- Tabs swipe 1:1 under the finger and settle on a spring with the flick's momentum; swipe back from a bottle; rubber-banding past the first and last page. Touch and pen only.
+- The strip slides in and soaks its stain, the trail draws itself off the tip, and opening a bottle morphs its row into the page (view transition, plain change where unsupported).
+- One gold tab mark glides between tabs with overshoot, a tap ripples, the outgoing page recedes. A once-per-session opening, tap to skip.
+- All of it is off under reduced motion.
+- The old favicon generator and its test are retired: they still wrote the pre-#3 plum mark, so the suite failed on main and the script would have overwritten the PWA icon.
+
+---
+
 ## 2026-11-05
 
 ### The tab bar is glass

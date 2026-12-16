@@ -1,6 +1,6 @@
 # Sillage - Roadmap
 
-Current state of `main` as of 2026-09-29, commit 33fef53 (the "atelier" redesign). Checked again 26 Oct 2026: the only changes since are the PWA icon set and manifest fixes (#3, #4, #5), noted under P3. The 25 Jun rebuild notes below are kept for history; where the atelier redesign changed them, the row says so.
+Current state of `main` as of 2026-09-29, commit 33fef53 (the "atelier" redesign). Checked again 26 Oct 2026: the only changes since are the PWA icon set and manifest fixes (#3, #4, #5), noted under P3. Checked again 16 Dec 2026: the 9 to 13 Nov motion, cabinet, welcome, accounts and iOS work (#6, #7) is noted under P4, P6, P8 and Later. The 25 Jun rebuild notes below are kept for history; where the atelier redesign changed them, the row says so.
 
 ---
 
@@ -65,6 +65,8 @@ The current family-orbit wheel becomes the secondary view, toggled by a chip.
 
 Status 29 Sep 2026: the orbiting Wheel is gone and the Notes tab (a list of the notes in your collection, tap for the bottles that carry them) is the only notes view. The physics field and the per-note descriptions are not built.
 
+Status 12 Nov 2026: the physics field is built. The 20 most carried notes float, sized by how many bottles carry them; pick one up and throw it, tap to open it. The full list stays underneath. The per-note descriptions and facts are still not built.
+
 ### P5 - LLM niche search
 
 On Shelf search, if the typed query matches nothing in the 18-scent catalogue, fire a Claude API call (user-supplied key in Settings) to fetch the scent's notes, accords, and a humanised blurb. Add it to the local catalogue for that session. Show a skeleton shimmer while fetching.
@@ -75,6 +77,8 @@ Required before App Store submission.
 
 On mobile, use `DeviceMotionEvent` to shift the foil gradient and mesh glow on each aura card. (Aura cards were deleted 29 Sep 2026; the target needs re-pointing.) On web, fall back to pointer position. Graceful degradation: if permission denied or event unavailable, card stays static.
 
+Status 12 Nov 2026: the opened bottle has a holographic card that leans to a finger with the foil following it (`useTilt.ts`, pointer only). The gyro (`DeviceMotionEvent`) part is not built.
+
 ### P7 - Community ratings ("the hive")
 
 Store per-scent aggregate scores in a lightweight Supabase table (anonymous, no account required). Show your score against the current hive mean on the RatingMeter as a ghost marker. Read-only on first open; your score pushes only when you explicitly rate.
@@ -82,6 +86,8 @@ Store per-scent aggregate scores in a lightweight Supabase table (anonymous, no 
 ### P8 - Shared-element morph transitions
 
 Shelf card expands into the full scent detail and collapses back with a shared-element morph. No hard cuts. Uses the `View Transitions API` on supporting browsers; falls back to a simple fade.
+
+Status 9 Nov 2026: opening a bottle morphs its row into the page through a view transition, with a plain change where unsupported. Since 13 Nov the opened bottle leads with the real bottle in 3D.
 
 ---
 
@@ -94,8 +100,8 @@ These are in the design spec but deferred until the P1-P8 core is solid:
 - Haptics via Capacitor.
 - Soft open chime.
 - Scent DNA shareable summary card.
-- App Store / TestFlight build (Capacitor wrapper, requires P5 LLM and P1 persistence first).
-- Cloud sync for the wardrobe (replace `localStorage` with Supabase row once community ratings are live).
+- App Store / TestFlight build (Capacitor wrapper, requires P5 LLM and P1 persistence first). A Capacitor 8 iOS shell exists since 12 Nov 2026 (`npm run build:ios`, provisional bundle id); no submission yet.
+- Cloud sync for the wardrobe (replace `localStorage` with Supabase row once community ratings are live). Built but dormant since 12 Nov 2026: email one-time-code accounts sync shelf, scores, diary and added bottles once a Supabase project is configured.
 - LLM Q&A freeform ("what should I wear to a winter wedding?").
 - Export / save a Perfumery Lab combo as an image.
 - Catalogue growth beyond 18 scents.
@@ -104,6 +110,6 @@ These are in the design spec but deferred until the P1-P8 core is solid:
 
 ## Architecture constraints
 
-- Keep every file under 500 lines. `SillageApp.tsx` is currently 112 lines (the atelier commit split the screens into `Tonight`, `Shelf`, `Lab`, `Notes`, `ScentPage` and `You`).
+- Keep every file under 500 lines. `SillageApp.tsx` is currently 250 lines (the atelier commit split the screens into `Tonight`, `Shelf`, `Lab`, `Notes`, `ScentPage` and `You`).
 - All scoring/ranking/chemistry must go through `src/domain/` pure functions. No business logic in React components.
 - Never fabricate scent data. New scents must supply a `ScentProfile` from a verifiable source (fragrance community databases, lab sheets, the original Sillage source) or be added without a `profile` and left unscored.
